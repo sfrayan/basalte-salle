@@ -1,65 +1,119 @@
-# Basalte Salle : réunions vocales avec les agents
+![Basalte Salle](assets/banniere.png)
 
-La Salle fait venir les agents de la Ruche dans un salon vocal Discord. Tu parles, ils t'entendent, ils se répondent entre eux avec leur propre voix. À la fin, Calliope écrit le compte rendu et Nestor crée les tâches décidées.
+<p align="center">![Licence MIT](https://img.shields.io/badge/licence-MIT-386BFF) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF) ![Python](https://img.shields.io/badge/Python-3.11%2B-925CFF) ![Discord](https://img.shields.io/badge/Discord-voix-5865F2)</p>
+
+<p align="center"><b>Une vraie réunion vocale sur Discord avec neuf agents IA : tu parles, ils t'entendent, ils se répondent et ils lancent le travail.</b></p>
+
+---
+
+## Sommaire
+- [Ce que c'est](#ce-que-cest)
+- [Les voix](#les-voix)
+- [Comment ça marche](#comment-ça-marche)
+- [Ce qu'il y a dans le dépôt](#ce-quil-y-a-dans-le-dépôt)
+- [Démarrage rapide](#démarrage-rapide)
+- [Documentation](#documentation)
+- [Limites](#limites)
+
+## Ce que c'est
+
+Tu rejoins le salon vocal, tu dis « @everyone on se voit en vocal », et l'équipe arrive. Tu parles normalement : chaque agent t'entend, décide s'il a quelque chose à dire, et répond **avec sa propre voix**. Ils peuvent se couper, se relancer, rire, et ils retiennent ce qui s'est dit.
+
+- 🗣️ **Neuf esprits distincts**, avec leur âme, leur mémoire, leur humeur du jour et leurs pensées privées.
+- ⚡ **4 à 8 secondes** entre ta phrase et la réponse.
+- ✅ **Des actes** : ce qui est décidé devient des cartes de travail, et ce qui te revient est épinglé.
+- 🤝 **Des apartés** : les agents se réunissent aussi entre eux, sans toi, pour trancher.
+- 📝 **Un compte rendu** posté dans #réunion à la fin, et un carnet par agent.
+
+## Les voix
+
+![Les neuf voix](assets/les-voix.png)
+
+Chaque agent a une voix neuronale à lui (`salle/voix.json`), avec sa vitesse et sa hauteur.
 
 ## Comment ça marche
 
 ```mermaid
 sequenceDiagram
-  participant F as Fondateur (vocal)
-  participant S as Salle
+  participant F as Fondateur
+  participant D as Discord (vocal)
+  participant S as Salle (salle.py)
   participant W as Whisper (processeur)
-  participant E as 9 esprits
-  participant O as Modèle local
-  participant V as Voix Edge
-  F->>S: parle
-  S->>W: son
+  participant C as Contrôleur d'IA
+  participant E as Voix Edge
+  F->>D: parle
+  D->>S: audio
+  S->>W: phrase complète
   W-->>S: texte
-  S->>E: qui a envie de répondre ?
-  E->>O: le plus motivé réfléchit
-  O-->>E: 2 phrases (+ pensées privées)
-  E->>V: texte à dire
-  V-->>F: sa voix dans le salon
-  S-->>F: compte rendu dans #réunion, cartes créées
+  S->>S: qui a envie de répondre ?
+  S->>C: demande d'IA (priorité voix)
+  C-->>S: réponse + pensée privée + actes
+  S->>E: texte à dire
+  E-->>S: audio
+  S->>D: l'agent parle
+  S-->>S: cartes, carnet, compte rendu
 ```
 
-- **Un esprit par agent** : son âme, son carnet, son travail récent (lu dans la base de SON profil Hermes), son humeur du jour, et des pensées privées qu'il ne dit jamais à voix haute mais note dans son carnet.
-- **Qui parle ?** Chacun calcule son envie : être nommé, le sujet qui touche son métier (`esprits.json`), sa frustration, son tempérament. Les tours sont courts (2 phrases), on peut se couper, et on entend des « hm » d'écoute.
-- **Des actes, pas que des mots** : une ligne FAIT devient une vraie carte de travail (5 par réunion au plus), et une ligne POUR_TOI arrive dans la section « À faire par le fondateur » du compte rendu.
-- Les agents ne viennent que si tu es déjà en vocal. Commandes à voix haute : « présentez-vous », « parlez entre vous » (Nestor conclut), une question à « vous » (2 ou 3 répondent), « tout le monde part sauf… », « quittez le vocal ».
+Détails : [docs/fonctionnement.md](docs/fonctionnement.md).
 
-## Ce qu'il y a dedans
+## Ce qu'il y a dans le dépôt
 
-- `salle.py` : le programme principal (écoute, envies de parler, tours, compte rendu, cartes).
-- `recepteur.py`, `outils_audio.py` : réception et traitement du son, détection de qui parle.
-- `esprits.json` : les sujets qui donnent envie à chaque agent de parler.
-- `voix.json` : la voix Edge de chaque agent (voix, débit, hauteur).
-- `installer.ps1` : environnement Python à part, Whisper « small », discord.py voix.
-- `installer-tache.ps1` : lance la Salle seule à l'ouverture de session.
+```
+basalte-salle/
+├── salle/
+│   ├── salle.py              le programme : écoute, tours de parole, esprits, actes, apartés
+│   ├── recepteur.py          reçoit l'audio de Discord, découpe les phrases
+│   ├── outils_audio.py       conversion et mixage du son
+│   ├── esprits.json          les sujets qui donnent envie de parler à chacun
+│   ├── voix.json             la voix de chaque agent
+│   ├── installer.ps1         crée l'environnement Python et télécharge Whisper
+│   └── installer-tache.ps1   crée la tâche planifiée Basalte_Salle
+├── docs/                     la documentation
+└── assets/                   les images du README
+```
 
-## Pour l'essayer
+## Démarrage rapide
 
-Il faut d'abord la Ruche ([basalte-lab](https://github.com/sfrayan/basalte-lab)) : la Salle se sert des bots et des réglages de Hermes, et lit leurs tokens sur ton PC, jamais dans le dépôt. Puis lance `installer.ps1` et `installer-tache.ps1`.
+```powershell
+# sur le PC de l'IA, avec la Ruche déjà en place
+Copy-Item -Recurse salle $env:USERPROFILE\salle
+cd $env:USERPROFILE\salle
+.\installer.ps1          # environnement + Whisper (≈ 1 Go)
+.\installer-tache.ps1    # démarrage automatique
+```
 
-## Pièges connus
+Puis va dans le salon vocal et écris « @everyone on se voit en vocal ».
 
-- `davey` doit rester en 0.1.7 avec discord.py 2.7.1, sinon la Salle n'entend personne (« NoDecryptorForUser »).
-- Ne pas utiliser `/voice join` de Hermes : les 9 bots répondraient en même temps.
-- La Salle n'envoie pas `num_ctx` : sinon Ollama recharge le modèle à chaque alternance avec Hermes.
-- Le texte des agents part chez Microsoft pour être lu (voix Edge gratuites). C'est un choix assumé.
+## Documentation
+
+| Page | Contenu |
+|---|---|
+| [Installation](docs/installation.md) | Ce qu'il faut, les étapes, désinstaller |
+| [Fonctionnement](docs/fonctionnement.md) | Les trois sens, les esprits, un tour de parole, les actes, les apartés |
+| [Guide complet](docs/guide.md) | Les règles de parole, la mémoire, tous les réglages, les essais successifs |
+| [Dépannage](docs/depannage.md) | « Ils n'entendent rien », réponses lentes, plantages |
+
+## Limites
+
+- Les voix partent chez Microsoft pour être lues (gratuit, mais pas 100 % local).
+- Discord ne dit pas toujours qui parle : avec deux humains en vocal, une phrase peut être attribuée au mauvais.
+- Sur une seule carte graphique, une réponse peut attendre qu'un agent finisse à l'écrit (la voix passe en premier dans la file).
+- Elle dépend de la Ruche ([basalte-lab](https://github.com/sfrayan/basalte-lab)) pour les bots et les âmes.
+
+> Les adresses dans les fichiers sont des exemples : `192.168.1.10` = le PC de l'IA (PC-NVIDIA), `192.168.1.20` = le second PC (PC-AMD). Aucun token, code, identifiant Discord ni donnée personnelle n'est dans ce dépôt.
 
 ## Les autres parties de Basalte
 
-| Dépôt | Ce que c'est |
-|---|---|
-| [basalte](https://github.com/sfrayan/basalte) | La carte de tout le projet : schéma, historique, par où commencer |
-| [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes, chacun son bot Discord |
-| [basalte-salle](https://github.com/sfrayan/basalte-salle) | La Salle : réunions vocales avec les agents sur Discord |
-| [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur d'IA : relais, page de contrôle, secours, mode jeu, fusion des 2 cartes |
-| [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : le poste de travail pour suivre et piloter les agents |
-| [basalte-outils](https://github.com/sfrayan/basalte-outils) | Les outils autour : accès à distance, installation, sauvegarde, déploiement |
-| [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter : l'appli de recherche d'emploi, projet à part |
+| | Dépôt | Ce que c'est |
+|---|---|---|
+| 🗺️ | [basalte](https://github.com/sfrayan/basalte) | La carte du projet : architecture, matériel, historique |
+| 🐝 | [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes sur Discord |
+| 🎙️ | [basalte-salle](https://github.com/sfrayan/basalte-salle) | Les réunions vocales avec les agents |
+| ⚡ | [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur d'IA à deux PC |
+| 🛠️ | [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | Le poste de travail pour suivre et piloter les agents |
+| 🧰 | [basalte-outils](https://github.com/sfrayan/basalte-outils) | Installation, accès, sauvegarde, déploiement |
+| 💼 | [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter, l'appli de recherche d'emploi (projet à part) |
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
