@@ -1,0 +1,52 @@
+{
+  "modele": "qwen4-uncensored",
+  "whisper": "small",
+  "accueil_auto": null,
+  "voix": {
+    "default": {
+      "voix": "fr-FR-YvesNeural",
+      "debit": "-4%",
+      "hauteur": "+0Hz"
+    },
+    "mentor": {
+      "voix": "fr-CA-AntoineNeural",
+      "debit": "+4%",
+      "hauteur": "+0Hz"
+    },
+    "architecte": {
+      "voix": "fr-FR-YvetteNeural",
+      "debit": "+0%",
+      "hauteur": "+0Hz"
+    },
+    "developpeur": {
+      "voix": "fr-BE-GerardNeural",
+      "debit": "+0%",
+      "hauteur": "-6Hz"
+    },
+    "securite": {
+      "voix": "fr-CH-FabriceNeural",
+      "debit": "+0%",
+      "hauteur": "+0Hz"
+    },
+    "ecran": {
+      "voix": "fr-CA-JeanNeural",
+      "debit": "-10%",
+      "hauteur": "-12Hz"
+    },
+    "designer": {
+      "voix": "fr-CA-ThierryNeural",
+      "debit": "+3%",
+      "hauteur": "+0Hz"
+    },
+    "redacteur": {
+      "voix": "fr-BE-CharlineNeural",
+      "debit": "+3%",
+      "hauteur": "+0Hz"
+    },
+    "chercheur": {
+      "voix": "fr-FR-YvesNeural",
+      "debit": "-12%",
+      "hauteur": "-15Hz"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_lisezmoi": "Tempérament de chaque agent en réunion vocale. bavard : envie de parler de base (0 à 1). impulsif : tendance à couper la parole (0 à 1). domaines : mots (sans accents) qui lui donnent envie de réagir. reactions : petits bruits d'écoute dits pendant qu'un autre parle.",
+  "default": {
+    "bavard": 0.55, "impulsif": 0.2,
+    "domaines": ["plan", "projet", "date", "delai", "priorit", "organis", "qui fait", "carte", "tache", "livr", "cap", "reunion", "decid", "bilan"],
+    "reactions": ["Hm hm.", "D'accord.", "Je note."]
+  },
+  "mentor": {
+    "bavard": 0.7, "impulsif": 0.6,
+    "domaines": ["fondateur", "moral", "motiv", "ambiance", "pourquoi", "envie", "humain", "equipe", "entretien", "candidat", "job", "emploi"],
+    "reactions": ["Ah ouais ?", "Carrément.", "Ha, j'adore."]
+  },
+  "architecte": {
+    "bavard": 0.5, "impulsif": 0.55,
+    "domaines": ["architect", "technique", "choix", "structure", "serveur", "cluster", "modele", "base de donnees", "plateforme", "maintenir", "pourquoi", "agent", "hermes"],
+    "reactions": ["Hm.", "Pourquoi ?", "Mouais."]
+  },
+  "developpeur": {
+    "bavard": 0.4, "impulsif": 0.5,
+    "domaines": ["code", "bug", "script", "python", "fonction", "coder", "developp", "depot", "github", "outil", "programme", "appli", "page", "lire le code"],
+    "reactions": ["Ouais.", "Hm.", "Concrètement ?"]
+  },
+  "securite": {
+    "bavard": 0.4, "impulsif": 0.6,
+    "domaines": ["securit", "pin", "risque", "acces", "mot de passe", "reseau", "port", "test", "faille", "secret", "token", "pare feu", "donnees personnelles"],
+    "reactions": ["Mouais.", "Hm.", "C'est… audacieux."]
+  },
+  "ecran": {
+    "bavard": 0.25, "impulsif": 0.2,
+    "domaines": ["ecran", "cliquer", "clic", "capture", "fenetre", "ouvrir", "memoire", "disque", "temperature", "pc nvidia", "machine", "plante", "panne", "carte graphique"],
+    "reactions": ["Hm.", "Reçu.", "Noté."]
+  },
+  "designer": {
+    "bavard": 0.7, "impulsif": 0.65,
+    "domaines": ["design", "visuel", "interface", "couleur", "maquette", "voir", "regarder", "page", "ecran", "affich", "image", "joli", "moche", "identite"],
+    "reactions": ["Oh, carrément.", "Ah ouais !", "Hm, joli."]
+  },
+  "redacteur": {
+    "bavard": 0.55, "impulsif": 0.55,
+    "domaines": ["texte", "lettre", "redig", "compte rendu", "ecrire", "mot", "cv", "candidature", "annonce", "journal", "doc", "presenter", "message"],
+    "reactions": ["Joli.", "Hm hm.", "Ah, voilà."]
+  },
+  "chercheur": {
+    "bavard": 0.4, "impulsif": 0.25,
+    "domaines": ["recherche", "offre", "source", "donnees", "chercher", "trouver", "marche", "chiffre", "veille", "emploi", "job hunter", "france travail", "tendance"],
+    "reactions": ["Intéressant.", "Hm.", "Je vois."]
+  }
+}
