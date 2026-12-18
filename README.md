@@ -1,6 +1,6 @@
 ![Basalte Salle](assets/banniere.png)
 
-<p align="center">![Licence MIT](https://img.shields.io/badge/licence-MIT-386BFF) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF) ![Python](https://img.shields.io/badge/Python-3.11%2B-925CFF) ![Discord](https://img.shields.io/badge/Discord-voix-5865F2)</p>
+<p align="center"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-386BFF"> <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF"> <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-925CFF"> <img alt="Discord" src="https://img.shields.io/badge/Discord-voix-5865F2"></p>
 
 <p align="center"><b>Une vraie réunion vocale sur Discord avec neuf agents IA : tu parles, ils t'entendent, ils se répondent et ils lancent le travail.</b></p>
 
