@@ -987,7 +987,7 @@ class Reunion:
                 debut, fin = APARTES["heures"]
                 if not (debut <= h < fin):
                     continue
-                if time.time() - self.dernier_aparte < APARTES["pause_minutes"] * 60:
+                if time.time() - self.dernier_aparte < max(APARTES["pause_minutes"] * 60, 0) or time.time() < self.dernier_aparte:
                     continue
                 self.apartes_du_jour = [t for t in self.apartes_du_jour if time.time() - t < 86400]
                 if len(self.apartes_du_jour) >= APARTES["max_par_jour"]:
@@ -999,7 +999,14 @@ class Reunion:
                 f.unlink(missing_ok=True)
                 self.dernier_aparte = time.time()
                 self.apartes_du_jour.append(time.time())
-                await self.tenir_aparte(d)
+                try:
+                    await self.tenir_aparte(d)
+                except Exception:
+                    if d.get("essais", 0) < 2:           # IA ou Discord injoignable : on le refera dans une minute
+                        d["essais"] = d.get("essais", 0) + 1
+                        f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                        self.dernier_aparte = time.time() + 60 - APARTES["pause_minutes"] * 60
+                    raise
             except asyncio.CancelledError:
                 raise
             except Exception:
